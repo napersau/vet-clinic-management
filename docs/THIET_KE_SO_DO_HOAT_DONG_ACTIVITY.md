@@ -42,7 +42,7 @@
 
 Hệ thống được thiết kế theo mô hình phân quyền của CSDL (`roles`) và tác nhân tự động:
 1. **Chủ thú cưng (Pet Owner):** Người mang thú cưng đến, cung cấp triệu chứng, đưa thú cưng vào các phòng, thanh toán hóa đơn dịch vụ, **tự chọn mua thuốc tại phòng khám hoặc mua ngoài** theo đơn của Bác sĩ.
-2. **Lễ tân / Thu ngân (Receptionist / Cashier):** Tiếp đón tại quầy, kiểm tra lịch hẹn, phân công bác sĩ, **thu phí khám và tiền XN / CĐHA để hệ thống phát phiếu xếp hàng**, thu các hóa đơn còn lại khi chốt ca, và bán thuốc theo đơn khi khách chọn mua (lấy thuốc từ tủ, lập hóa đơn thuốc).
+2. **Lễ tân (Receptionist):** Tiếp đón tại quầy, kiểm tra lịch hẹn, phân công bác sĩ, **thu phí khám và tiền XN / CĐHA để hệ thống phát phiếu xếp hàng**, thu các hóa đơn còn lại khi chốt ca, và bán thuốc theo đơn khi khách chọn mua (lấy thuốc từ tủ, lập hóa đơn thuốc).
 3. **Bác sĩ khám chính (`VETERINARIAN`):** Phụ trách ca khám tại phòng khám cố định: cân đo sinh hiệu và khám lâm sàng sơ bộ (GĐ 1), thực hiện các dịch vụ tại phòng (tiêm, tẩy giun, thủ thuật), chỉ định cận lâm sàng, đọc kết quả tổng hợp (GĐ 2), chẩn đoán xác định và kê đơn thuốc.
 4. **Kỹ thuật viên Xét nghiệm (`LAB_TECHNICIAN`):** Phụ trách phòng Xét nghiệm, lấy mẫu máu/bệnh phẩm, nạp máy phân tích, nhập kết quả các chỉ số thuộc gói xét nghiệm.
 5. **Kỹ thuật viên / Bác sĩ CĐHA (`IMAGING_TECHNICIAN`):** Phụ trách phòng Chẩn đoán hình ảnh, siêu âm, chụp X-quang, tải ảnh lên hệ thống và đưa ra kết luận hình thái học.
@@ -66,7 +66,7 @@ Hệ thống được thiết kế theo mô hình phân quyền của CSDL (`rol
 
 Điểm khác biệt của phiên bản 3.0 nằm ở cuối quy trình: **ca khám hoàn tất ngay khi khách thanh toán xong các hóa đơn dịch vụ**. Mua thuốc là một **nhánh tùy chọn** sau đó; khách mua ngoài thì chỉ nhận đơn thuốc in và ra về.
 
-Từ 17/11/2026, quy trình thanh toán được **tách khỏi quy trình khám** như ở bệnh viện: khách đến quầy thu ngân 2 lần trước khi được phục vụ (nộp phí khám → nhận phiếu vào phòng Bác sĩ; nộp tiền XN / CĐHA → nhận phiếu vào phòng CLS) và 1 lần cuối để thanh toán các dịch vụ làm tại phòng. Bác sĩ, KTV chỉ làm việc trên danh sách phiếu.
+Từ 17/11/2026, quy trình thanh toán được **tách khỏi quy trình khám** như ở bệnh viện: khách đến quầy lễ tân 2 lần trước khi được phục vụ (nộp phí khám → nhận phiếu vào phòng Bác sĩ; nộp tiền XN / CĐHA → nhận phiếu vào phòng CLS) và 1 lần cuối để thanh toán các dịch vụ làm tại phòng. Bác sĩ, KTV chỉ làm việc trên danh sách phiếu.
 
 ### 2.2. Sơ đồ Hoạt động Swimlane (Mermaid Diagram)
 
@@ -89,7 +89,7 @@ flowchart TD
         CL_END(((Kết thúc: Thú cưng ra về)))
     end
 
-    subgraph LANE_RECEPTION["LỄ TÂN / THU NGÂN (Receptionist / Cashier)"]
+    subgraph LANE_RECEPTION["LỄ TÂN (Receptionist)"]
         REC_CHECKIN["Tiếp nhận, sàng lọc cấp cứu ban đầu\n(Tạo Pet Visit)"]
         REC_ASSIGN["Xếp ca vào hàng đợi riêng của một Bác sĩ\n(gợi ý Bác sĩ ít người chờ nhất)"]
         REC_FEE["Thu phí khám, bấm 'Xác nhận thanh toán'"]
@@ -165,7 +165,7 @@ flowchart TD
     CL_BUY -- "[Có]" --> REC_SELL --> CL_PAY_MED --> SYS_TX_SELL --> CL_END
 ```
 
-> **Ghi chú:** Nhánh "Không" của nút `CL_BUY` gồm cả trường hợp Bác sĩ không kê đơn (khách ra về ngay). Ca chỉ khám và không làm dịch vụ tại phòng thì không còn hóa đơn `PENDING` khi chốt ca: Thu ngân xác nhận (T10) mà không thu thêm tiền. Chi tiết thu tiền và bán thuốc ở AD-06; thu phí khám ở AD-02; thu tiền XN / CĐHA ở AD-04.
+> **Ghi chú:** Nhánh "Không" của nút `CL_BUY` gồm cả trường hợp Bác sĩ không kê đơn (khách ra về ngay). Ca chỉ khám và không làm dịch vụ tại phòng thì không còn hóa đơn `PENDING` khi chốt ca: Lễ tân xác nhận (T10) mà không thu thêm tiền. Chi tiết thu tiền và bán thuốc ở AD-06; thu phí khám ở AD-02; thu tiền XN / CĐHA ở AD-04.
 
 ---
 
@@ -210,7 +210,7 @@ flowchart TD
         S_OPEN_ERR["CẢNH BÁO: 'Thú cưng đang có đợt khám mở,\nkhông tạo đợt khám mới'"]
         S_CREATE_VISIT["Tạo pet_visits: WAITING (T01)\n+ dịch vụ khám & hóa đơn phí khám PENDING (giá từ service_prices)\nOutbox VisitCheckedInEvent"]
         S_SUGGEST["Hiển thị số phiếu đang chờ của từng Bác sĩ,\ngợi ý Bác sĩ ít người chờ nhất"]
-        S_ASSIGN["Kiểm tra Bác sĩ ACTIVE (auth), gán pet_visits.doctor_id\n+ doctor_name_snapshot (ca vẫn WAITING)\nCa hiện ở mục 'Chờ thu phí khám' của Thu ngân"]
+        S_ASSIGN["Kiểm tra Bác sĩ ACTIVE (auth), gán pet_visits.doctor_id\n+ doctor_name_snapshot (ca vẫn WAITING)\nCa hiện ở mục 'Chờ thu phí khám' của Lễ tân"]
         S_TICKET["@Transactional: hóa đơn phí khám PAID + outbox\nListener: issue_ticket.lua phát phiếu DOCTOR trên Redis\n(priority 0, số phiếu INCR) – hiện số phòng + số thứ tự"]
         S_TICKET_EMG["[EX-04] Listener nhận VisitCheckedInEvent: phát phiếu DOCTOR\nngay, priority 2; phí khám giữ PENDING, thu khi chốt ca"]
         S_PICK_HEAD["Phiếu được chọn (mặc định: đầu Sorted Set)\nTăng calledCount, ghi lastCalledAt (Redis),\nphát PatientCalledEvent\nKhông đổi trạng thái và thứ tự"]
@@ -325,7 +325,7 @@ Mô tả tiến trình thực hiện song song tại 2 phòng độc lập: **Ph
 flowchart TD
     FORK_START((Bác sĩ gửi chỉ định)) --> R_PAY_CLS
 
-    subgraph LANE_CASHIER["THU NGÂN (Cashier)"]
+    subgraph LANE_RECEPTION["LỄ TÂN (Receptionist)"]
         R_PAY_CLS{"Khách nộp tiền\ndịch vụ nào?"}
         R_COLLECT_CLS["Thu tiền các dịch vụ khách đồng ý làm,\nbấm 'Xác nhận thanh toán'"]
         R_REFUSE["[EX-08a] Hủy dịch vụ khách không làm\n(chưa thu tiền)"]
@@ -442,7 +442,7 @@ flowchart TD
         S_SAVE_RX["Tạo prescriptions + prescription_items (clinical)\n(chụp tên thuốc, đơn vị; không giá, không trạng thái)"]
         S_CHECK_DIAG{"Đã nhập chẩn đoán và\nhoàn tất dịch vụ tại phòng?"}
         S_DIAG_ERR["[EX-12] Yêu cầu nhập chẩn đoán /\nhoàn tất hoặc hủy dịch vụ tại phòng"]
-        S_FINAL_LOCK["1. Khóa medical_records & đơn thuốc\n2. pet_visits: WAITING_PAYMENT (T09), phiếu DONE\n   (ghi lịch sử trạng thái + lịch sử phiếu)\n3. Outbox PrescriptionCreatedEvent → hóa đơn thuốc nháp\n4. Bác sĩ về AVAILABLE; ca sang màn hình Thu ngân"]
+        S_FINAL_LOCK["1. Khóa medical_records & đơn thuốc\n2. pet_visits: WAITING_PAYMENT (T09), phiếu DONE\n   (ghi lịch sử trạng thái + lịch sử phiếu)\n3. Outbox PrescriptionCreatedEvent → hóa đơn thuốc nháp\n4. Bác sĩ về AVAILABLE; ca sang màn hình Thu tiền"]
     end
 
     D_FINISH_PREV --> D_SEE_POPUP --> S_CALL_SPEAKER --> D_DECIDE_PATIENT
@@ -459,7 +459,7 @@ flowchart TD
     S_CHECK_STOCK -- "[Đủ]" --> D_SAVE_RX
     D_SAVE_RX --> S_SAVE_RX --> D_EXPLAIN --> D_CLOSE_VISIT --> S_CHECK_DIAG
     S_CHECK_DIAG -- "[Chưa]" --> S_DIAG_ERR --> D_INPUT_DIAG
-    S_CHECK_DIAG -- "[Đủ]" --> S_FINAL_LOCK --> END_PAY(((Chuyển sang Thu ngân)))
+    S_CHECK_DIAG -- "[Đủ]" --> S_FINAL_LOCK --> END_PAY(((Chuyển sang Lễ tân)))
 ```
 
 > Không kê đơn thuốc cũng là trường hợp hợp lệ: Bác sĩ bỏ qua bước chọn thuốc và chốt ca trực tiếp.
@@ -491,7 +491,7 @@ Phần B chỉ diễn ra khi Bác sĩ có kê đơn: hóa đơn thuốc nháp đ
 ```mermaid
 flowchart TD
     subgraph LANE_CLIENT["CHỦ THÚ CƯNG (Pet Owner)"]
-        C_TO_CASHIER["Đến quầy thu ngân sau khi Bác sĩ chốt ca"]
+        C_TO_RECEPTION["Đến quầy lễ tân sau khi Bác sĩ chốt ca"]
         C_CHECK_BILL["Kiểm tra bảng kê các hóa đơn dịch vụ"]
         C_MAKE_PAYMENT["Thanh toán bên ngoài quầy\n(tiền mặt hoặc chuyển khoản)"]
         C_DECIDE_BUY{"Mua thuốc tại\nphòng khám?"}
@@ -501,7 +501,7 @@ flowchart TD
         C_OUTSIDE["Nhận đơn thuốc in, ra về mua ngoài"]
     end
 
-    subgraph LANE_RECEPTION["LỄ TÂN / THU NGÂN (Receptionist / Cashier)"]
+    subgraph LANE_RECEPTION["LỄ TÂN (Receptionist)"]
         R_OPEN_BILL["Mở mục 'Chờ thanh toán cuối ca', chọn ca khám"]
         R_APPLY_DISCOUNT{"Khách có ưu đãi\ncho dịch vụ nào?"}
         R_INPUT_DISCOUNT["Nhập discount_amount cho từng hóa đơn dịch vụ"]
@@ -532,7 +532,7 @@ flowchart TD
         S_MINV_CANCELLED["medicine_invoices: CANCELLED\nTồn kho không biến động"]
     end
 
-    C_TO_CASHIER --> R_OPEN_BILL --> S_LIST_INV --> R_APPLY_DISCOUNT
+    C_TO_RECEPTION --> R_OPEN_BILL --> S_LIST_INV --> R_APPLY_DISCOUNT
 
     R_APPLY_DISCOUNT -- "[Có]" --> R_INPUT_DISCOUNT --> S_CHECK_DISCOUNT
     S_CHECK_DISCOUNT -- "[Không hợp lệ]" --> S_DISCOUNT_ERR --> R_INPUT_DISCOUNT
@@ -554,11 +554,11 @@ flowchart TD
     S_CHECK_REAL_STOCK -- "[Đủ kho]" --> S_COMMIT --> S_PRINT_MED --> C_RECEIVE --> CLIENT_END(((Hoàn tất mua thuốc)))
 ```
 
-> **Hóa đơn nháp, sửa thay vì lập lại:** mỗi đơn thuốc chỉ có một hóa đơn thuốc (`prescription_id UNIQUE`), tạo sẵn khi chốt ca. Sau EX-15 Thu ngân sửa chính hóa đơn đang `PENDING` (`PUT /api/v1/billing/medicine-invoices/{id}/items`); khi xác nhận thu, giá được cập nhật theo bảng giá hiện hành. Hóa đơn đã hủy không lập lại được: khách mua ngoài theo đơn in.
+> **Hóa đơn nháp, sửa thay vì lập lại:** mỗi đơn thuốc chỉ có một hóa đơn thuốc (`prescription_id UNIQUE`), tạo sẵn khi chốt ca. Sau EX-15 Lễ tân sửa chính hóa đơn đang `PENDING` (`PUT /api/v1/billing/medicine-invoices/{id}/items`); khi xác nhận thu, giá được cập nhật theo bảng giá hiện hành. Hóa đơn đã hủy không lập lại được: khách mua ngoài theo đơn in.
 
-> **Vì sao EX-15 không còn gây rắc rối hoàn tiền:** tiền thuốc và tiền dịch vụ nằm ở hai hóa đơn tách biệt. Khi giao dịch bán thuốc rollback, chưa có hóa đơn thuốc nào ở trạng thái `PAID`, nên hệ thống không ghi nhận khoản thu nào cần hoàn; Thu ngân chỉ trả lại khách số tiền thuốc vừa nhận (hoặc thu theo số lượng mới). Đợt khám đã `COMPLETED` từ Phần A và không bị ảnh hưởng.
+> **Vì sao EX-15 không còn gây rắc rối hoàn tiền:** tiền thuốc và tiền dịch vụ nằm ở hai hóa đơn tách biệt. Khi giao dịch bán thuốc rollback, chưa có hóa đơn thuốc nào ở trạng thái `PAID`, nên hệ thống không ghi nhận khoản thu nào cần hoàn; Lễ tân chỉ trả lại khách số tiền thuốc vừa nhận (hoặc thu theo số lượng mới). Đợt khám đã `COMPLETED` từ Phần A và không bị ảnh hưởng.
 
-> **Thu công nợ (EX-11):** với đợt khám đã `COMPLETED` do khách bỏ về, ở lần đến sau Thu ngân mở lại danh sách hóa đơn dịch vụ còn `PENDING` của ca cũ và thu theo Phần A; trạng thái đợt khám giữ nguyên `COMPLETED`.
+> **Thu công nợ (EX-11):** với đợt khám đã `COMPLETED` do khách bỏ về, ở lần đến sau Lễ tân mở lại danh sách hóa đơn dịch vụ còn `PENDING` của ca cũ và thu theo Phần A; trạng thái đợt khám giữ nguyên `COMPLETED`.
 
 ---
 
