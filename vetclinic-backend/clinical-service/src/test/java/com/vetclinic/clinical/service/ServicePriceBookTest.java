@@ -62,6 +62,7 @@ class ServicePriceBookTest {
         assertError(ErrorCode.SERVICE_PRICE_NOT_FOUND, () -> book().getCurrentPrice(unpriced));   // CLIN_1315: không lập hóa đơn khi chưa có giá
     }
 
+    // [UT-08] Dong ky gia cu khi thiet lap ky gia dich vu moi
     @Test
     void changePrice_closesTheOpenRowWithoutTouchingItsAmountAndAddsANewOne() {
         ServicePrice old = open("100000.00", Instant.parse("2026-01-01T00:00:00Z"));
@@ -72,7 +73,7 @@ class ServicePriceBookTest {
         ServicePrice created = book().changePrice(EXAM, new BigDecimal("120000.00"), new BigDecimal("0.05"), tomorrow, "Điều chỉnh giá", ADMIN_ID_FOR_PRICES);
 
         assertThat(old.getEffectiveTo()).isEqualTo(tomorrow);                      // chỉ đóng dòng cũ
-        assertThat(old.getPrice()).isEqualByComparingTo("100000.00");             // không sửa số tiền cũ (BR-38)
+        assertThat(old.getPrice()).isEqualByComparingTo("100000.00");             // không sửa số tiền cũ (BR-28)
         assertThat(created.getPrice()).isEqualByComparingTo("120000.00");
         assertThat(created.getVatRate()).isEqualByComparingTo("0.05");
         assertThat(created.getEffectiveFrom()).isEqualTo(tomorrow);
