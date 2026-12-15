@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
 /**
  * Dựng VisitResponse. Phải gọi bên trong transaction (hoặc với entity đã nạp kèm pet và loài) vì open-in-view đã tắt.
  * <p>
- * Lược đồ v3.0 bỏ nhiều cột khỏi pet_visits / visit_service_details / lab_test_results; hình dạng response giữ nguyên bằng
+ * Lược đồ bỏ nhiều cột khỏi pet_visits / visit_service_details / lab_test_results; hình dạng response giữ nguyên bằng
  * cách SUY RA: mốc thời gian và lý do hủy từ lịch sử trạng thái ({@link VisitTimeline}), đơn giá / VAT từ hóa đơn dịch vụ,
  * nhãn đánh giá xét nghiệm từ giá trị so với khoảng tham chiếu đã snapshot. Số phòng do VisitEnricher gắn ở tầng controller.
  */
@@ -150,7 +150,7 @@ public class VisitAssembler {
         Pet pet = v.getPet();
         // assignedRoom = null ở đây: số phòng là users.room_number của Bác sĩ, VisitEnricher gắn sau commit (không gọi Feign trong transaction)
         return new VisitResponse(v.getId(), v.getVisitCode(), pet.getId(), pet.getName(), pet.getPetCode(),
-                pet.getSpecies().getName(), pet.getOwnerId(), v.getAppointmentId(), v.getDoctorId(), v.getDoctorNameSnapshot(), null,
+                pet.getSpecies().getName(), pet.getOwnerId(), pet.getOwnerNameSnapshot(), pet.getOwnerPhoneSnapshot(), v.getAppointmentId(), v.getDoctorId(), v.getDoctorNameSnapshot(), null,
                 v.getReceptionistId(), null, v.isEmergency(), v.getStatus(), isLocked(v.getStatus()), null,
                 v.getReasonForVisit(), times.cancelReason(), v.getCheckedInAt(), times.startedAt(),
                 times.closedAt(), times.completedAt(), services, labs, imaging, null, null);

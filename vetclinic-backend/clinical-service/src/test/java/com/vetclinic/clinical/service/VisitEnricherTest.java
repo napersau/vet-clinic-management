@@ -22,7 +22,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/** pet_visits v3.0 không còn assigned_room: số phòng = users.room_number của Bác sĩ, gắn bằng MỘT lời gọi theo lô. */
+/** pet_visits không còn assigned_room: số phòng = users.room_number của Bác sĩ, gắn bằng MỘT lời gọi theo lô. */
 @ExtendWith(MockitoExtension.class)
 class VisitEnricherTest {
 
@@ -30,7 +30,7 @@ class VisitEnricherTest {
     private AuthClient authClient;
 
     private static VisitResponse visit(long id, UUID doctorId) {
-        return new VisitResponse(com.vetclinic.clinical.testsupport.TestData.lid(id), "VIS-" + id, uid(11), "Lu", "PET-11", "Chó", uid(5), null,
+        return new VisitResponse(com.vetclinic.clinical.testsupport.TestData.lid(id), "VIS-" + id, uid(11), "Lu", "PET-11", "Chó", uid(5), null, null, null,
                 doctorId, null, null, uid(9), null, false, VisitStatus.WAITING, false, null, null, null, null, null, null, null,
                 null, null, null, null, null);
     }

@@ -25,7 +25,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-/** JWT v4.0: userId là UUID dạng chuỗi, roles là danh sách; Gateway đưa vào X-User-Id / X-User-Roles (phân tách dấu phẩy). */
+/** JWT: userId là UUID dạng chuỗi, roles là danh sách; Gateway đưa vào X-User-Id / X-User-Roles (phân tách dấu phẩy). */
 class JwtAuthenticationFilterTest {
 
     private static final String SECRET = "test-secret-test-secret-test-secret-test-secret";
@@ -79,6 +79,7 @@ class JwtAuthenticationFilterTest {
         assertThat(headers.containsHeader("X-User-Roles")).isFalse();
     }
 
+    // [UT-01] Xoa header X-User-* gia mao tai API Gateway
     @Test
     void forgedHeadersDoNotSurviveWhenTheTokenIsValid() {
         var seen = new AtomicReference<ServerWebExchange>();

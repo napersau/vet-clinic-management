@@ -18,7 +18,7 @@ spring:
   jpa:
     open-in-view: false        # Giải phóng connection ngay sau khi Service kết thúc
     hibernate:
-      ddl-auto: validate       # Schema chỉ thay đổi qua docs/schema_init.sql (lộ trình v4)
+      ddl-auto: validate       # Schema chỉ thay đổi qua docs/schema_init.sql
     properties:
       hibernate:
         format_sql: true
@@ -38,7 +38,7 @@ spring:
         default-requeue-rejected: false   # Hết retry -> đẩy sang DLQ, không requeue vô hạn
         retry:
           enabled: true
-          max-attempts: 3
+          max-retries: 3          # Boot 4: thay max-attempts (đã bỏ); 1 lần đầu + 3 lần thử lại (1 s, 2 s, 4 s) rồi DLQ
           initial-interval: 1000ms
           multiplier: 2
 
@@ -70,6 +70,6 @@ management:
 
 vetclinic:
   security:
-    public-paths: []           # Báo cáo chỉ cho ADMIN (bước 7.2); bước 7.1 chưa có endpoint
+    public-paths: []           # Báo cáo chỉ cho ADMIN
   reporting:
     zone: Asia/Ho_Chi_Minh     # Ngày nghiệp vụ (business_date) tính theo giờ phòng khám, không theo UTC
