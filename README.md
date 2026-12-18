@@ -250,11 +250,11 @@ Chi tiết các bộ kiểm thử đầu cuối: [e2e/README.md](e2e/README.md).
 
 ## 👥 Thành viên
 
-| Thành viên | Phụ trách |
-|---|---|
-| **Lưu Minh Hiển** (trưởng nhóm) | Backend: Outbox, hàng đợi Redis, xử lý đồng thời, Circuit Breaker, báo cáo |
-| **Nguyễn Đức Khởi** | Backend và DevOps: Docker, Eureka, API Gateway, xác thực, RabbitMQ, Feign, WebSocket, xét nghiệm và chẩn đoán hình ảnh |
-| **Vũ Hồng Linh** | Frontend (React) |
+| Thành viên | Vai trò | Nhiệm vụ |
+|---|---|---|
+| **Lưu Minh Hiển** | Trưởng nhóm, Lập trình viên Backend | - Phân tích nghiệp vụ, tổng hợp yêu cầu chức năng, quy tắc nghiệp vụ và đặc tả Use Case (UC-01 – UC-06, UC-14, UC-15).<br>- Thiết kế cơ sở dữ liệu (ERD), biểu đồ lớp, biểu đồ tuần tự và đặc tả API cho các service phụ trách; tổng hợp quyết định kiến trúc (ADR).<br>- Xây dựng appointment-service, clinical-service (khám 2 giai đoạn, hóa đơn dịch vụ), billing-pharmacy-service và reporting-service.<br>- Cài đặt cơ chế Outbox/Idempotent, hàng đợi Redis (Lua), Circuit Breaker và kiểm thử đơn vị, tích hợp cho các phần phụ trách. |
+| **Nguyễn Đức Khởi** | Backend, DevOps và tích hợp | - Khảo sát công nghệ, đặc tả Use Case (UC-07 – UC-13) và yêu cầu phi chức năng.<br>- Thiết kế kiến trúc Microservices, cơ sở dữ liệu (ERD), biểu đồ lớp, biểu đồ tuần tự và đặc tả API cho các service phụ trách; cấu hình RabbitMQ, OpenFeign và common-library.<br>- Dựng hạ tầng Docker Compose, Eureka, API Gateway (JWT, phân quyền) và dữ liệu mẫu.<br>- Xây dựng auth-service, phân hệ tiếp đón và cận lâm sàng (Xét nghiệm, CĐHA) trong clinical-service, notification-service và kiểm thử đơn vị, tích hợp liên dịch vụ. |
+| **Vũ Hồng Linh** | UI/UX, Frontend | - Khảo sát trải nghiệm người dùng và thiết kế giao diện (Figma) cho Cổng khách hàng và màn hình 5 vai trò nhân viên.<br>- Phát triển toàn bộ ứng dụng Frontend (fe/ – React 19, JavaScript, CSS thuần) và đóng gói triển khai bằng Nginx.<br>- Tích hợp REST API qua API Gateway và thông báo thời gian thực qua WebSocket/STOMP.<br>- Thực hiện kiểm thử End-to-End trên giao diện người dùng, hoàn thiện trình bày báo cáo và kịch bản demo. |
 
 ---
 
