@@ -33,12 +33,13 @@ async function main() {
   };
   try {
     await sweep('chủ nuôi', 'khach_lan', [['/portal/profile', 'Thông tin cá nhân'], ['/portal/pets', 'Thú cưng của tôi'], [`/portal/pets/${luPetId}`, 'Lu'], ['/portal/booking', 'Đặt lịch'], ['/portal/appointments', 'Lịch hẹn của tôi'], ['/portal/medical-history', 'Lịch sử khám bệnh'], ['/portal/notifications', 'Thông báo']]);
-    await sweep('lễ tân', 'letan_hoa', [['/reception/queue', 'Bảng điều phối'], ['/reception/intake', 'Tiếp nhận khách hàng'], ['/reception/appointments', 'Lịch hẹn'], ['/reception/invoices', 'Hóa đơn & thanh toán'], ['/reception/customers', 'Thông tin khách hàng'], ['/reception/pets', 'Thông tin thú cưng'], ['/reception/history', 'Tra cứu bệnh án']]);
-    await sweep('bác sĩ', 'bs_tien', [['/vet/today', 'Hàng đợi của tôi'], ['/vet/history', 'Tra cứu bệnh án'], ['/vet/medicines', 'Tra cứu thuốc']]);
+    await sweep('lễ tân', 'letan_hoa', [['/reception/queue', 'Bảng điều phối'], ['/reception/intake', 'Tiếp nhận khách hàng'], ['/reception/appointments', 'Lịch hẹn'], ['/reception/invoices', 'Hóa đơn & thanh toán'], ['/reception/customers', 'Thông tin khách hàng'], ['/reception/pets', 'Thông tin thú cưng'], ['/reception/history', 'Tra cứu bệnh án'], ['/reception/visits', 'Ca đã xử lý']]);
+    await sweep('bác sĩ', 'bs_tien', [['/vet/today', 'Hàng đợi của tôi'], ['/vet/history', 'Tra cứu bệnh án'], ['/vet/medicines', 'Tra cứu thuốc'], ['/vet/visits', 'Ca đã khám']]);
     await sweep('KTV xét nghiệm', 'ktv_lab_minh', [['/lab/queue', 'Hàng đợi xét nghiệm']]);
     await sweep('KTV CĐHA', 'ktv_cdha_dung', [['/imaging/queue', 'Hàng đợi chẩn đoán hình ảnh']]);
     await sweep('Admin', 'admin', [['/admin/dashboard', 'Tổng quan'], ['/admin/users', 'Tài khoản'], ['/admin/visits', 'Đợt khám'], ['/admin/services', 'Dịch vụ'], ['/admin/lab-config', 'Xét nghiệm & khoảng tham chiếu'], ['/admin/species', 'Loài thú cưng'], ['/admin/medicines', 'Thuốc & kho'], ['/admin/reports', 'Báo cáo & thống kê']]);
 
+// [ST-02] Le tan dat lich ho, duyet lich truc tuyen va khach doi/huy lich
     step('Lễ tân: tạo khách hàng, tra cứu, mở hồ sơ, khách đăng nhập bằng mật khẩu tạm');
     const custPhone = `0961${RUN}`; const custName = `Khach UI ${RUN}`;
     let tempPassword = '';
