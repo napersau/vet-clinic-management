@@ -164,7 +164,7 @@ docker compose down                                      # dừng, giữ dữ li
 docker compose down -v                                   # dừng và XÓA dữ liệu (bắt buộc sau khi sửa file SQL trong docs/)
 ```
 
-- Máy đã có MySQL chiếm cổng 3306: thêm `-f docker-compose.db.yml` (chuyển sang cổng 3307).
+- Máy đã có MySQL chiếm cổng 3306: thêm `-f docker-compose.db.yml` (mở MySQL ra máy host ở cổng 3307, chỉ truy cập từ chính máy này).
 - Docker Desktop không gắn được thư mục: thêm `-f docker-compose.nomount.yml`.
 
 ---
