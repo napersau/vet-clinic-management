@@ -1,6 +1,8 @@
-# tạo file docker-compose.db.yml với nội dung:
+# Mở MySQL của Docker ra máy host ở cổng 3307 (cổng 3306 trên máy đã có MySQL khác chiếm), để mở DBeaver/Workbench xem dữ liệu khi demo:
+#   docker compose -f docker-compose.yml -f docker-compose.tunnel.yml -f docker-compose.db.yml up -d
+# Kết nối: host 127.0.0.1, port 3307, user root, mật khẩu = MYSQL_ROOT_PASSWORD trong .env.
+# Chỉ bind 127.0.0.1 nên máy khác trong mạng không vào được MySQL (mật khẩu root là mật khẩu dev).
 services:
   mysql-server:
     ports:
-      - "3307:3306"
-# rồi chạy:
+      - "127.0.0.1:3307:3306"
